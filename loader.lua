@@ -1,0 +1,2 @@
+loadstring(game:HttpGet("https://raw.githubusercontent.com/rasakovski/fischscriptbeeee/refs/heads/main/fisch.lua?token=GHSAT0AAAAAAETOYWCHGW5CKVXUJSMMCZIE2YXOE3Q"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/rasakovski/fischscriptbeeee/refs/heads/main/antiafk.lua?token=GHSAT0AAAAAAETOYWCHBIP2EJRXRMTOSZLA2YXOELQ", true))()
