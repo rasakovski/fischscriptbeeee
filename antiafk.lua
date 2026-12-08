@@ -52,13 +52,6 @@ DestroyButton.Text = "X"
 DestroyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
 DestroyButton.TextSize = 14.000
 
-DestroyButton.MouseButton1Click:connect(function()
-	getgenv().AntiAfkExecuted = false
-	
-	wait(0.1)
-	thisoneissocoldww:Destroy()
-end)
-
 uselesslabelone.Name = "uselesslabelone"
 uselesslabelone.Parent = madebybloodofbatus
 uselesslabelone.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
@@ -147,6 +140,50 @@ uselesslabelfour.Text = "Anti-Afk Auto Enabled"
 uselesslabelfour.TextColor3 = Color3.fromRGB(255, 255, 255)
 uselesslabelfour.TextSize = 14.000
 
+
+-- ==========================================================
+-- КНОПКА-ПЕРЕКЛЮЧАТЕЛЬ (маленькая, в правом нижнем углу)
+-- ==========================================================
+
+local showButton = Instance.new("TextButton")
+showButton.Name = "showButton"
+showButton.Parent = thisoneissocoldww
+showButton.Size = UDim2.new(0, 26, 0, 26)                          -- маленькая (было 32x32)
+showButton.Position = UDim2.new(1, -34, 1, -34)                    -- правый нижний угол с отступом 8px
+showButton.AnchorPoint = Vector2.new(0, 0)                         -- привязка к левому верхнему углу самой кнопки
+showButton.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+showButton.BackgroundTransparency = 0.15                           -- чуть прозрачная, чтобы не мешала
+showButton.Text = "👁"
+showButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+showButton.TextSize = 14                                           -- меньше шрифт (было 20)
+showButton.Font = Enum.Font.SourceSansBold
+showButton.Visible = false
+showButton.ZIndex = 10
+showButton.AutoButtonColor = true
+
+local showCorner = Instance.new("UICorner")
+showCorner.CornerRadius = UDim.new(1, 0)                           -- полностью круглая
+showCorner.Parent = showButton
+
+local showStroke = Instance.new("UIStroke")                        -- тонкая обводка для читаемости
+showStroke.Color = Color3.fromRGB(255, 255, 255)
+showStroke.Thickness = 1
+showStroke.Transparency = 0.5
+showStroke.Parent = showButton
+
+-- Кнопка "X" — скрывает окно, показывает кнопку "👁"
+DestroyButton.MouseButton1Click:Connect(function()
+    madebybloodofbatus.Visible = false
+    showButton.Visible = true
+end)
+
+-- Кнопка "👁" — возвращает окно
+showButton.MouseButton1Click:Connect(function()
+    madebybloodofbatus.Visible = true
+    showButton.Visible = false
+end)
+
+-- ==========================================================
 
 
 local Drag = game.CoreGui.thisoneissocoldww.madebybloodofbatus
